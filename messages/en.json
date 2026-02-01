@@ -1,0 +1,43 @@
+{
+  "Header": {
+    "lawyers": "LAWYERS",
+    "library": "LIBRARY",
+    "dictionary": "DICTIONARY",
+    "documents": "DOCUMENTS",
+    "connect": "CONNECT",
+    "people": "PEOPLE",
+    "opportunities": "OPPORTUNITIES",
+    "about": "ABOUT US",
+    "libraryDropdown": {
+      "eLibrary": "E-Library",
+      "beyondBarBooks": "Beyond the Bar & Books",
+      "contribute": "Contribute Articles"
+    },
+    "aboutDropdown": {
+      "intro": "About LDM",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "contact": "Contact"
+    }
+  },
+  "Hero": {
+    "title1": "Guiding Your Legal Path",
+    "title2": "Building Your Future",
+    "description": "We are committed to accompanying you on every legal journey, providing optimal solutions and protecting your rights.",
+    "cta1": "Explore Services",
+    "cta2": "Contact Us"
+  },
+  "About": {
+    "subtitle": "About Us",
+    "title": "Over 10 years of experience in the legal field",
+    "description1": "is a leading law firm with an experienced team of lawyers, providing comprehensive legal consulting services for businesses and individuals.",
+    "description2": "We are proud to have accompanied thousands of clients on their journey to resolve complex legal issues.",
+    "clients": "Clients",
+    "experience": "Years of Experience",
+    "success": "Success Rate",
+    "learnMore": "Learn More"
+  },
+  "Common": {
+    "language": "Language"
+  }
+}

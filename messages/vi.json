@@ -1,0 +1,43 @@
+{
+  "Header": {
+    "lawyers": "LUẬT SƯ",
+    "library": "THƯ VIỆN",
+    "dictionary": "TỪ ĐIỂN",
+    "documents": "TÀI LIỆU",
+    "connect": "KẾT NỐI",
+    "people": "NHÂN VẬT",
+    "opportunities": "CƠ HỘI",
+    "about": "VỀ CHÚNG TÔI",
+    "libraryDropdown": {
+      "eLibrary": "E-Library",
+      "beyondBarBooks": "Beyond the Bar & Books",
+      "contribute": "Đóng góp bài viết"
+    },
+    "aboutDropdown": {
+      "intro": "Giới thiệu về LDM",
+      "privacy": "Chính sách quyền riêng tư",
+      "terms": "Chính sách sử dụng",
+      "contact": "Liên hệ"
+    }
+  },
+  "Hero": {
+    "title1": "Dẫn lối pháp lý",
+    "title2": "Vững bước tương lai",
+    "description": "Chúng tôi cam kết đồng hành cùng bạn trên mọi hành trình pháp lý, mang đến giải pháp tối ưu và bảo vệ quyền lợi của bạn.",
+    "cta1": "Khám phá dịch vụ",
+    "cta2": "Liên hệ tư vấn"
+  },
+  "About": {
+    "subtitle": "Về chúng tôi",
+    "title": "Hơn 10 năm kinh nghiệm trong lĩnh vực pháp lý",
+    "description1": "là công ty luật hàng đầu với đội ngũ luật sư giàu kinh nghiệm, chuyên cung cấp các dịch vụ tư vấn pháp lý toàn diện cho doanh nghiệp và cá nhân.",
+    "description2": "Chúng tôi tự hào đã đồng hành cùng hàng nghìn khách hàng trên hành trình giải quyết các vấn đề pháp lý phức tạp.",
+    "clients": "Khách hàng",
+    "experience": "Năm kinh nghiệm",
+    "success": "Thành công",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "Common": {
+    "language": "Ngôn ngữ"
+  }
+}
