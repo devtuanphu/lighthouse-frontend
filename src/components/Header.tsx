@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -77,7 +78,7 @@ function MobileNavDropdown({
     <div>
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between text-gray-300 hover:text-accent transition-colors py-2 text-sm uppercase tracking-wide"
+        className="w-full flex items-center justify-between px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm uppercase tracking-wide"
       >
         {label}
         <svg
@@ -91,13 +92,13 @@ function MobileNavDropdown({
       </button>
 
       {isOpen && (
-        <div className="pl-4 border-l border-gray-700 ml-2 mt-2 space-y-2">
+        <div className="mt-1 ml-4 pl-4 border-l border-white/10 space-y-1">
           {items.map((item, index) => (
             <Link
               key={index}
               href={item.href}
               onClick={onClose}
-              className="block text-gray-400 hover:text-white transition-colors py-2 text-sm"
+              className="block px-4 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all text-sm"
             >
               {item.label}
             </Link>
@@ -138,6 +139,18 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -307,70 +320,110 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-gray-700">
-            <div className="flex flex-col gap-2">
-              {[...leftNavKeys, ...rightNavKeys].map((key) => {
-                // LIBRARY with dropdown
-                if (key === "library") {
-                  return (
-                    <MobileNavDropdown
-                      key={key}
-                      label={t(key)}
-                      items={libraryDropdown}
-                      isOpen={mobileDropdown === "library"}
-                      onToggle={() => toggleMobileDropdown("library")}
-                      onClose={closeMobileMenu}
-                    />
-                  );
-                }
-                // ABOUT with dropdown
-                if (key === "about") {
-                  return (
-                    <MobileNavDropdown
-                      key={key}
-                      label={t(key)}
-                      items={aboutDropdown}
-                      isOpen={mobileDropdown === "about"}
-                      onToggle={() => toggleMobileDropdown("about")}
-                      onClose={closeMobileMenu}
-                    />
-                  );
-                }
-                return (
-                  <Link
-                    key={key}
-                    href={navHrefs[key]}
-                    className="text-gray-300 hover:text-accent transition-colors py-2 text-sm uppercase tracking-wide"
-                    onClick={closeMobileMenu}
-                  >
-                    {t(key)}
-                  </Link>
-                );
-              })}
+        {/* Mobile Sidebar Overlay - Rendered outside container for proper fixed positioning */}
+      </div>
 
-              {/* Mobile Language Switcher */}
-              <div className="flex gap-4 pt-4 mt-2 border-t border-gray-700">
+      {/* Mobile Sidebar - Rendered via Portal to document.body for proper fixed positioning */}
+      {isMobileMenuOpen && typeof window !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-100 lg:hidden">
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in-quick"
+            onClick={closeMobileMenu}
+          />
+          
+          {/* Sidebar Panel */}
+          <aside className="absolute right-0 top-0 h-full w-72 max-w-[85vw] bg-primary-bg border-l border-white/10 shadow-2xl animate-slide-in-right flex flex-col">
+            {/* Header with Close Button */}
+            <div className="flex items-center justify-between p-4 border-b border-white/10">
+              <span className="text-sm font-medium text-gray-400 uppercase tracking-wider">Menu</span>
+              <button
+                onClick={closeMobileMenu}
+                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
+                aria-label="Close menu"
+              >
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="flex-1 overflow-y-auto py-4 px-3">
+              <div className="space-y-1">
+                {[...leftNavKeys, ...rightNavKeys].map((key) => {
+                  // LIBRARY with dropdown
+                  if (key === "library") {
+                    return (
+                      <MobileNavDropdown
+                        key={key}
+                        label={t(key)}
+                        items={libraryDropdown}
+                        isOpen={mobileDropdown === "library"}
+                        onToggle={() => toggleMobileDropdown("library")}
+                        onClose={closeMobileMenu}
+                      />
+                    );
+                  }
+                  // ABOUT with dropdown
+                  if (key === "about") {
+                    return (
+                      <MobileNavDropdown
+                        key={key}
+                        label={t(key)}
+                        items={aboutDropdown}
+                        isOpen={mobileDropdown === "about"}
+                        onToggle={() => toggleMobileDropdown("about")}
+                        onClose={closeMobileMenu}
+                      />
+                    );
+                  }
+                  return (
+                    <Link
+                      key={key}
+                      href={navHrefs[key]}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-all text-sm uppercase tracking-wide"
+                      onClick={closeMobileMenu}
+                    >
+                      {t(key)}
+                    </Link>
+                  );
+                })}
+              </div>
+            </nav>
+
+            {/* Footer - Language Switcher */}
+            <div className="p-4 border-t border-white/10">
+              <p className="text-xs text-gray-500 uppercase tracking-wider mb-3">Ngôn ngữ</p>
+              <div className="flex gap-2">
                 <button
                   onClick={() => switchLocale("vi")}
-                  className={`text-sm font-medium ${locale === "vi" ? "text-accent" : "text-gray-300"}`}
+                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all ${
+                    locale === "vi" 
+                      ? "bg-accent text-white" 
+                      : "bg-white/5 text-gray-300 hover:bg-white/10"
+                  }`}
                   disabled={isPending}
                 >
                   🇻🇳 Tiếng Việt
                 </button>
                 <button
                   onClick={() => switchLocale("en")}
-                  className={`text-sm font-medium ${locale === "en" ? "text-accent" : "text-gray-300"}`}
+                  className={`flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all ${
+                    locale === "en" 
+                      ? "bg-accent text-white" 
+                      : "bg-white/5 text-gray-300 hover:bg-white/10"
+                  }`}
                   disabled={isPending}
                 >
                   🇬🇧 English
                 </button>
               </div>
             </div>
-          </nav>
-        )}
-      </div>
+          </aside>
+        </div>,
+        document.body
+      )}
     </header>
   );
 }

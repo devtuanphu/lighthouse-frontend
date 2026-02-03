@@ -68,28 +68,28 @@ export default function ServicesGrid() {
     <section id="services" className="section bg-body-bg relative z-30">
       <div className="container">
         <div className="text-center mb-12">
-          <span className="text-[var(--accent-light)] font-medium uppercase tracking-wider text-sm">
+          <span className="text-accent-light font-medium uppercase tracking-wider text-sm">
             Dịch vụ của chúng tôi
           </span>
           <h2 className="section-title mt-2" style={{ fontFamily: 'var(--font-playfair), serif' }}>
             Giải pháp pháp lý toàn diện
           </h2>
-          <p className="text-[var(--text-muted)] max-w-2xl mx-auto mt-4">
+          <p className="text-text-muted max-w-2xl mx-auto mt-4">
             Khám phá các dịch vụ tư vấn pháp lý chuyên nghiệp, được thiết kế riêng 
             để đáp ứng nhu cầu cụ thể của bạn.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        {/* Filter Buttons - Horizontal scroll on mobile */}
+        <div className="flex overflow-x-auto pb-4 mb-8 md:mb-12 md:pb-0 md:overflow-visible md:flex-wrap md:justify-center gap-3 -mx-5 px-5 md:mx-0 md:px-0 scrollbar-hide">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                 activeCategory === cat
-                  ? "bg-[var(--accent)] text-white"
-                  : "bg-[var(--primary-bg)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)]"
+                  ? "bg-accent text-white"
+                  : "bg-primary-bg text-text-muted border border-border hover:border-accent"
               }`}
             >
               {cat}
@@ -97,13 +97,13 @@ export default function ServicesGrid() {
           ))}
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Services Grid - Optimized for mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-8">
           {filteredServices.map((service) => (
             <div key={service.id} className="card group cursor-pointer relative">
               {/* Badge */}
               {service.badge && (
-                <div className="absolute top-4 right-4 z-10 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-light)] text-white text-xs font-bold px-3 py-1 rounded-full">
+                <div className="absolute top-4 right-4 z-10 bg-linear-to-r from-accent to-accent-light text-white text-xs font-bold px-3 py-1 rounded-full">
                   {service.badge}
                 </div>
               )}
@@ -116,18 +116,18 @@ export default function ServicesGrid() {
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--primary-bg-light)] to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-primary-bg-light to-transparent" />
               </div>
 
               {/* Content */}
               <div className="p-6">
-                <span className="text-[var(--accent-light)] text-xs font-medium uppercase tracking-wider">
+                <span className="text-accent-light text-xs font-medium uppercase tracking-wider">
                   {service.category}
                 </span>
-                <h3 className="text-lg font-semibold text-[var(--text-primary)] mt-2 mb-3 group-hover:text-[var(--accent-light)] transition-colors">
+                <h3 className="text-lg font-semibold text-text-primary mt-2 mb-3 group-hover:text-accent-light transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-[var(--text-muted)] text-sm leading-relaxed">
+                <p className="text-text-muted text-sm leading-relaxed">
                   {service.description}
                 </p>
               </div>

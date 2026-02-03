@@ -46,9 +46,9 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="pt-16 lg:pt-24 bg-primary-bg border-t border-white/10">
-      <div className="container py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer id="contact" className="pt-12 lg:pt-24 bg-primary-bg border-t border-white/10">
+      <div className="container py-12 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Column 1: Company Info */}
           <div>
             <Link href="/" className="flex items-center gap-3 mb-6">
@@ -59,25 +59,25 @@ export default function Footer() {
                 height={48}
                 className="w-12 h-12 object-contain"
               />
-              <span className="font-semibold text-lg text-[var(--text-primary)]">
+              <span className="font-semibold text-lg text-text-primary">
                 Lighthouse Legal
               </span>
             </Link>
-            <p className="text-[var(--text-muted)] text-sm leading-relaxed mb-4">
+            <p className="text-text-muted text-sm leading-relaxed mb-4">
               Dẫn lối pháp lý - Vững bước tương lai. Chúng tôi cam kết mang đến
               dịch vụ tư vấn pháp lý chuyên nghiệp và tận tâm.
             </p>
-            <div className="space-y-2 text-sm text-[var(--text-muted)]">
+            <div className="space-y-2 text-sm text-text-muted">
               <p className="flex items-start gap-2">
-                <span className="text-[var(--accent-light)]">📍</span>
+                <span className="text-accent-light">📍</span>
                 123 Đường ABC, Quận 1, TP.HCM
               </p>
               <p className="flex items-start gap-2">
-                <span className="text-[var(--accent-light)]">📞</span>
+                <span className="text-accent-light">📞</span>
                 0123 456 789
               </p>
               <p className="flex items-start gap-2">
-                <span className="text-[var(--accent-light)]">✉️</span>
+                <span className="text-accent-light">✉️</span>
                 contact@lighthouse-legal.vn
               </p>
             </div>
@@ -85,7 +85,7 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="font-semibold text-[var(--text-primary)] mb-6">
+            <h4 className="font-semibold text-text-primary mb-6">
               Liên kết nhanh
             </h4>
             <ul className="space-y-3">
@@ -93,7 +93,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[var(--text-muted)] hover:text-[var(--accent-light)] transition-colors text-sm"
+                    className="text-text-muted hover:text-accent-light transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -104,7 +104,7 @@ export default function Footer() {
 
           {/* Column 3: Policies */}
           <div>
-            <h4 className="font-semibold text-[var(--text-primary)] mb-6">
+            <h4 className="font-semibold text-text-primary mb-6">
               Chính sách
             </h4>
             <ul className="space-y-3">
@@ -112,7 +112,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[var(--text-muted)] hover:text-[var(--accent-light)] transition-colors text-sm"
+                    className="text-text-muted hover:text-accent-light transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -123,7 +123,7 @@ export default function Footer() {
 
           {/* Column 4: Social */}
           <div>
-            <h4 className="font-semibold text-[var(--text-primary)] mb-6">
+            <h4 className="font-semibold text-text-primary mb-6">
               Kết nối với chúng tôi
             </h4>
             <div className="flex gap-4">
@@ -133,27 +133,27 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-[var(--primary-bg-light)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent-light)] hover:border-[var(--accent)] transition-all"
+                  className="w-10 h-10 rounded-full bg-primary-bg-light border border-border flex items-center justify-center text-text-muted hover:text-accent-light hover:border-accent transition-all"
                   aria-label={social.label}
                 >
                   {social.icon}
                 </a>
               ))}
             </div>
-            <p className="text-[var(--text-muted)] text-sm mt-6">
+            <p className="text-text-muted text-sm mt-6">
               Theo dõi chúng tôi để cập nhật tin tức pháp luật mới nhất.
             </p>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-[var(--border)] mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[var(--text-muted)] text-sm">
+        <div className="border-t border-border mt-10 lg:mt-12 pt-6 lg:pt-8 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
+          <p className="text-text-muted text-sm">
             © 2025 Lighthouse Legal. All rights reserved.
           </p>
-          <p className="text-[var(--text-muted)] text-sm">
+          <p className="text-text-muted text-sm">
             Thiết kế bởi{" "}
-            <span className="text-[var(--accent-light)]">Lighthouse Team</span>
+            <span className="text-accent-light">Lighthouse Team</span>
           </p>
         </div>
       </div>

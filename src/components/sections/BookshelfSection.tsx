@@ -70,15 +70,15 @@ export default function BookshelfSection() {
           </p>
         </div>
 
-        {/* Swiper */}
-        <div className="relative mt-12">
-          {/* Navigation Buttons */}
+        {/* Swiper with Navigation */}
+        <div className="relative mt-8 md:mt-12">
+          {/* Navigation Buttons - Hidden on very small mobile, show from sm */}
           <button
-            className="bookshelf-prev absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-12 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-all duration-300"
+            className="bookshelf-prev hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 lg:-translate-x-12 z-10 w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 items-center justify-center transition-all duration-300"
             aria-label="Previous"
           >
             <svg
-              className="w-6 h-6 text-white"
+              className="w-5 h-5 lg:w-6 lg:h-6 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -93,11 +93,11 @@ export default function BookshelfSection() {
           </button>
 
           <button
-            className="bookshelf-next absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-12 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-all duration-300"
+            className="bookshelf-next hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 lg:translate-x-12 z-10 w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 items-center justify-center transition-all duration-300"
             aria-label="Next"
           >
             <svg
-              className="w-6 h-6 text-white"
+              className="w-5 h-5 lg:w-6 lg:h-6 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -113,8 +113,9 @@ export default function BookshelfSection() {
 
           <Swiper
             modules={[Pagination, Autoplay, Navigation]}
-            spaceBetween={24}
-            slidesPerView={1}
+            spaceBetween={16}
+            slidesPerView={1.2}
+            centeredSlides={false}
             navigation={{
               prevEl: ".bookshelf-prev",
               nextEl: ".bookshelf-next",
@@ -128,11 +129,17 @@ export default function BookshelfSection() {
               disableOnInteraction: false,
             }}
             breakpoints={{
+              480: {
+                slidesPerView: 1.5,
+                spaceBetween: 16,
+              },
               640: {
                 slidesPerView: 2,
+                spaceBetween: 20,
               },
               1024: {
                 slidesPerView: 4,
+                spaceBetween: 24,
               },
             }}
           >
@@ -140,7 +147,7 @@ export default function BookshelfSection() {
               <SwiperSlide key={book.id}>
                 <div className="group cursor-pointer">
                   <div
-                    className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-lg transition-transform duration-300 group-hover:scale-105"
+                    className="relative aspect-3/4 rounded-lg overflow-hidden shadow-lg transition-transform duration-300 group-hover:scale-105"
                     style={{ backgroundColor: book.color }}
                   >
                     <Image
@@ -150,7 +157,7 @@ export default function BookshelfSection() {
                       className="object-cover opacity-80"
                     />
                     {/* Book overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
 
                     {/* Book info */}
                     <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
